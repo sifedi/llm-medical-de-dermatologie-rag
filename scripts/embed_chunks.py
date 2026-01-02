@@ -1,7 +1,7 @@
 import json
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from tqdm import tqdm
+import torch
 
 # ===== CONFIG =====
 DATA_PATH = "data/derm_chunks.jsonl"
@@ -9,11 +9,15 @@ OUT_EMB = "data/derm_embeddings.npy"
 OUT_META = "data/derm_metadata.json"
 
 MODEL_NAME = "intfloat/e5-large-v2"
-BATCH_SIZE = 32
+BATCH_SIZE = 8  # GTX 1650: commence à 8. Si OOM -> 4. Si ok -> 16.
+
+# ===== DEVICE =====
+device = "cuda" if torch.cuda.is_available() else "cpu"
+print("Device:", device)
 
 # ===== LOAD MODEL =====
 print("Loading model...")
-model = SentenceTransformer(MODEL_NAME)
+model = SentenceTransformer(MODEL_NAME, device=device)
 
 # E5 needs prefixes
 DOC_PREFIX = "passage: "
@@ -47,10 +51,11 @@ embeddings = model.encode(
     texts,
     batch_size=BATCH_SIZE,
     show_progress_bar=True,
-    normalize_embeddings=True
+    normalize_embeddings=True,
+    convert_to_numpy=True
 )
 
-embeddings = np.asarray(embeddings, dtype="float32")
+embeddings = embeddings.astype("float32")
 
 print("Embeddings shape:", embeddings.shape)
 

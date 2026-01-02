@@ -1,0 +1,24 @@
+# Core
+numpy
+tqdm
+requests
+lxml
+
+# JSON / parsing
+orjson
+
+# Embeddings
+sentence-transformers==2.7.0
+transformers>=4.40
+tokenizers>=0.15
+
+# PyTorch (GPU)
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+torchaudio==2.1.2+cu118
+
+# Vector DB
+faiss-gpu==1.7.4
+
+# Utilities
+scikit-learn

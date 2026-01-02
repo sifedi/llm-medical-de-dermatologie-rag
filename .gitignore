@@ -5,10 +5,9 @@ __pycache__/
 # Virtual env
 .venv/
 
-# Data
-data/
-*.npy
-*.jsonl
+# Data (generated)
+data/*
+!data/derm_chunks.jsonl
 
 # OS
 .DS_Store
